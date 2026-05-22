@@ -1,0 +1,8 @@
+# This repository contains analysis code only.
+# Data (VCF, phenotype xlsx) and intermediate outputs are not tracked.
+results/
+*.vcf.gz
+*.xlsx
+__pycache__/
+*.pyc
+.Rhistory
