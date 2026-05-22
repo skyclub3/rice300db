@@ -49,7 +49,7 @@ match the manuscript Methods:
 | --- | --- | --- |
 | NVIDIA Parabricks | 4.5.1 | step 0 (fq2bam, haplotypecaller) |
 | GATK | 4.6.2 | step 0 (GenomicsDBImport, GenotypeGVCFs, VariantFiltration) |
-| bcftools | 1.22 | steps 0 |
+| bcftools | 1.22 | step 0 |
 | VCFtools | 0.1.17 | steps 0, 5 |
 | PLINK | 2.0 | steps 2, 4, 5 |
 | ADMIXTURE | 1.3.0 | step 2 |
