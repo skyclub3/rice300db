@@ -1,4 +1,4 @@
-# K-Rice 300 DB — Analysis Code
+# rice 300DB
 
 Analysis scripts accompanying the *Scientific Data* data descriptor for the
 **K-Rice 300 DB**: whole-genome resequencing of 300 Korean elite rice
@@ -17,7 +17,7 @@ and the blast-disease GWAS concordance analysis used as biological validation.
 | --- | --- |
 | Multi-sample VCF (IRGSP-1.0) | EVA **PRJEB113265** — <https://www.ebi.ac.uk/eva/?eva-study=PRJEB113265> |
 | Raw sequencing reads (FASTQ) | NCBI BioProject **PRJNA1451274** (SRA, released on publication) |
-| Blast / heading-date phenotypes | Lee *et al.* 2024, *Front. Plant Sci.* **15**:1412614 |
+| Blast phenotype | Lee *et al.* 2024, *Front. Plant Sci.* **15**:1412614 |
 
 ## Pipeline
 
