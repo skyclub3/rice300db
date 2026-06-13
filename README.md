@@ -1,7 +1,7 @@
-# rice 300DB
+# Korean Rice 300 (KR300) panel
 
 Analysis scripts accompanying the *Scientific Data* data descriptor for the
-**K-Rice 300 DB**: whole-genome resequencing of 300 Korean elite rice
+**Korean Rice 300 (KR300) panel**: whole-genome resequencing of 300 Korean elite rice
 (*Oryza sativa*) accessions — 263 temperate *japonica* + 37 Tongil-type —
 yielding **2,435,522 high-confidence bi-allelic SNPs** aligned to the Nipponbare
 IRGSP-1.0 reference genome.
@@ -16,7 +16,7 @@ and the blast-disease GWAS concordance analysis used as biological validation.
 | Resource | Accession |
 | --- | --- |
 | Multi-sample VCF (IRGSP-1.0) | EVA **PRJEB113265** — <https://www.ebi.ac.uk/eva/?eva-study=PRJEB113265> |
-| Raw sequencing reads (FASTQ) | NCBI BioProject **PRJNA1451274** (SRA, released on publication) |
+| Raw sequencing reads (FASTQ) | NCBI BioProject **PRJNA1473512** (SRA, released on publication) |
 | Blast phenotype | Lee *et al.* 2024, *Front. Plant Sci.* **15**:1412614 |
 
 ## Pipeline
@@ -89,4 +89,4 @@ Rscript scripts/06_gwas_blast_farmcpu.R
 
 This code is released under the **Creative Commons Attribution 4.0 International
 (CC BY 4.0)** license. See [`LICENSE`](LICENSE). When reusing, please cite the
-K-Rice 300 DB data descriptor (citation to be added on publication).
+Korean Rice 300 (KR300) data descriptor (citation to be added on publication).
