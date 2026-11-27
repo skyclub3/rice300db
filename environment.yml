@@ -1,9 +1,13 @@
-# Conda environment for the K-Rice 300 DB downstream analyses (steps 1-8).
+# Conda environment for the K-Rice 300 DB downstream analyses (steps 1-8, 10-12).
 # Create with:  conda env create -f environment.yml
 #
 # Step 0 (00_variant_calling.sh) additionally requires NVIDIA Parabricks v4.5.1
 # (distributed as a GPU container, not via conda) and GATK v4.6.2; these are not
 # included below.
+#
+# Step 9 (09_sv_calling.sh) requires NVIDIA Parabricks v4.7.1, Manta v1.6.0
+# (Python 2.7), DELLY v2.8.1, svimmer (commit 2af9ccf) and GraphTyper v2.7.7;
+# these are not included below.
 #
 # GAPIT3 is not on conda — install it in R from CRAN/GitHub:
 #   R> install.packages("devtools"); devtools::install_github("jiabowang/GAPIT")
@@ -24,8 +28,13 @@ dependencies:
   - r-ape
   - bioconductor-snprelate
   - bioconductor-gdsfmt
-  # python for phenotype prep / concordance / supplementary tables (steps 1, 7, 8)
+  # python for phenotype prep / concordance / supplementary tables / SV tables and figures (steps 1, 7, 8, 10-12)
   - python>=3.9
   - pandas
   - numpy
   - openpyxl
+  - scipy
+  - matplotlib
+  # SV filter and SD1 depth profile (steps 10, 11)
+  - samtools
+  - htslib

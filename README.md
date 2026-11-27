@@ -11,6 +11,10 @@ reported in the manuscript: variant calling and filtering, population-structure
 analysis (PCA / ADMIXTURE), phylogeny, LD decay, nucleotide diversity and *F*ST,
 and the blast-disease GWAS concordance analysis used as biological validation.
 
+Steps 9–12 add the **structural-variant (SV) call set** of the same 300 accessions:
+22,957 SVs ≥ 50 bp (16,052 `PASS`, 6,905 flagged `HetExcess`), discovered with Manta
+and DELLY and re-genotyped across the panel with GraphTyper.
+
 ## Data availability
 
 | Resource | Accession |
@@ -35,10 +39,15 @@ of analysis.
 | 6 | `06_gwas_blast_farmcpu.R` | Blast GWAS, FarmCPU, full 2.44M SNPs, 5 traits | GAPIT3 / FarmCPU | `results/gwas_validation_blast_full/` |
 | 7 | `07_blast_concordance.py` | GWAS peaks ↔ cloned blast R-genes (±200 kb) | pandas | `concordance_summary.csv` |
 | 8 | `08_generate_supplementary_tables.py` | Compile Supplementary Tables S1–S15 | pandas | `Supplementary_Tables.xlsx` |
+| 9 | `09_sv_calling.sh` (+ `09b_svimmer_sites.py`) | FASTQ → CRAM → per-accession SV discovery → merged sites → joint genotyping (documented workflow) | Parabricks, Manta, DELLY, svimmer, GraphTyper | `rice300.IRGSP.SV.graphtyper.aggregated.vcf.gz` |
+| 10 | `10_sv_filter.sh` (+ `10b_sv_annot.py`) | Site filter: GraphTyper PASS, missing < 10%, MAF ≥ 0.01; `HetExcess` soft flag; caller-support counts | bcftools | `rice300.IRGSP.SV.MISS10.MAF1.vcf.gz`, `sv_funnel.tsv` |
+| 11 | `11_sv_stats.py` | Tables behind the SV figures: per-site and per-accession summaries, SV PCA vs SNP PCA, 1-Mb density, *SD1* depth profile | pandas, bcftools, samtools | `results/sv/` |
+| 12 | `12_fig_sv.py` | SV figures (main and supplementary) | matplotlib | `figures/Fig_SV.*`, `figures/Fig_S_SV.*` |
 
 `00_variant_calling.sh` documents the GPU pipeline (Methods); it is not a
 turnkey script — it requires GPUs, the raw FASTQ files, and environment-specific
-paths.
+paths. The same holds for `09_sv_calling.sh`. Steps 10–12 run as they are once the
+two step-9 outputs are in `results/sv/input/`.
 
 ## Software environment
 
@@ -56,7 +65,13 @@ match the manuscript Methods:
 | PopLDdecay | 3.42 | step 4 |
 | R | 4.5.2 | steps 3, 6 |
 | R packages | GAPIT3, SNPRelate, ape, gdsfmt, data.table | steps 3, 6 |
-| Python | ≥ 3.9 | steps 1, 7, 8 (pandas, numpy) |
+| Python | ≥ 3.9 | steps 1, 7, 8, 10–12 (pandas, numpy; scipy and matplotlib for 11–12) |
+| NVIDIA Parabricks | 4.7.1 | step 9 (fq2bam re-alignment to CRAM) |
+| Manta | 1.6.0 | step 9 |
+| DELLY | 2.8.1 | step 9 |
+| svimmer | commit 2af9ccf | step 9 |
+| GraphTyper | 2.7.7 | step 9 |
+| samtools | 1.23.1 | steps 9, 11 |
 
 ```bash
 conda env create -f environment.yml
@@ -84,6 +99,15 @@ Rscript scripts/06_gwas_blast_farmcpu.R
 - **GWAS output choice.** GAPIT3 emits two FarmCPU result variants per trait,
   `(Kansas)` and `(NYC)`. Use **`(NYC)`** — `07_blast_concordance.py` reads it and
   the script header explains why (`(Kansas)` masks the pseudo-QTN peaks of interest).
+
+- **SV inputs (steps 10–12).** `10_sv_filter.sh` expects the two step-9 outputs in
+  `results/sv/input/`. `11_sv_stats.py` additionally reads the indel VCF, the
+  reference FASTA and Ensembl Plants r63 GFF3 files in `ref/`, a per-accession
+  depth table (`results/qc/bam_qc_with_batch.csv`), and the step-9 CRAMs
+  (`CRAM_DIR`, default `RICE_ROOT/cram`) for the *SD1* depth profile.
+- **`HetExcess` is a flag, not a removal.** SV sites with more heterozygous calls
+  than expected for an inbred panel (HOBS > 0.30 × HEXP) stay in the VCF with
+  `FILTER=HetExcess`; the SV figures use `FILTER=PASS` records only.
 
 ## License
 
